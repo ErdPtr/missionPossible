@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MISSIONpossible – Tech4Study</title>
+  <meta name="description" content="Játékos készségfejlesztő küldetések fiataloknak. Fedezz fel, alkoss, működj együtt, lépj szintet!">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="12_09.css">
+</head>
+<body>
+  <a class="skip" href="#main">Ugrás a tartalomhoz</a>
+
+  <header class="top">
+    <div class="top-inner">
+      <a class="logo" href="#/" aria-label="MISSIONpossible – főoldal">
+        <span class="logo-mark" aria-hidden="true">🚀</span>
+        <span class="logo-text">MISSION<b>possible</b></span>
+      </a>
+      <nav id="nav" aria-label="Fő navigáció"></nav>
+      <div class="top-tools">
+        <span id="balanceChip" class="chip-balance" hidden></span>
+        <label class="role-switch">
+          <span>Demó-nézet</span>
+          <select id="roleSelect" aria-label="Demó-nézet váltása">
+            <option value="guest">Vendég</option>
+            <option value="student">Diák</option>
+            <option value="mentor">Mentoradmin</option>
+            <option value="admin">Főadmin</option>
+          </select>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1"></main>
+
+  <footer class="foot">
+    <p>MISSIONpossible · Tech4Study · <strong>Kattintható prototípus</strong> – az adatok csak a böngészőben élnek, frissítésre visszaállnak.</p>
+    <button class="btn btn-ghost btn-sm" data-act="reset" type="button">Demó visszaállítása</button>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="authDlg" aria-labelledby="authTitle">
+    <form method="dialog" id="authForm" class="auth">
+      <h2 id="authTitle">Csatlakozz a küldetésekhez!</h2>
+      <p class="muted">Ez egy prototípus: bármilyen adattal beléphetsz, nem mentünk semmit.</p>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" aria-selected="true" data-auth="login" class="tab active">Bejelentkezés</button>
+        <button type="button" role="tab" aria-selected="false" data-auth="register" class="tab">Regisztráció</button>
+      </div>
+      <div class="field reg-only" hidden>
+        <label for="aName">Becenév</label>
+        <input id="aName" type="text" autocomplete="nickname" placeholder="pl. Kata">
+      </div>
+      <div class="field">
+        <label for="aEmail">E-mail</label>
+        <input id="aEmail" type="email" autocomplete="email" placeholder="te@pelda.hu">
+      </div>
+      <div class="field">
+        <label for="aPass">Jelszó</label>
+        <input id="aPass" type="password" autocomplete="current-password" placeholder="••••••••">
+      </div>
+      <p class="muted small reg-only" hidden>🔒 Csak a legszükségesebb adatokat kérjük. Nem nyilvános a profilod, az eredményeidet csak te és a mentorod látja.</p>
+      <div class="row end">
+        <button type="button" class="btn btn-ghost" data-act="close-auth">Mégse</button>
+        <button type="submit" class="btn btn-primary" id="authSubmit">Belépés</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="12_09.js"></script>
+</body>
+</html>
