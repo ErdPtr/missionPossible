@@ -20,9 +20,9 @@ function initState() {
     filter: 'all',
     q: '',
     cats: [
-      { id: 'stem', name: 'STEM', icon: '🔬', color: '#36e0ff' },
-      { id: 'soft', name: 'Soft skill', icon: '🤝', color: '#ff5ca8' },
-      { id: 'hybrid', name: 'Hybrid', icon: '🚀', color: '#b6ff5c' },
+      { id: 'stem', name: 'STEM', icon: '🔬', color: '#a77bff' },
+      { id: 'soft', name: 'Soft skill', icon: '🤝', color: '#ff4fa3' },
+      { id: 'hybrid', name: 'Hybrid', icon: '🚀', color: '#ff8a2b' },
     ],
     mentors: [
       { id: 'r1', name: 'Dr. Nagy Réka' },
@@ -116,7 +116,7 @@ function initState() {
 
 /* ---------- segédfüggvények ---------- */
 const mission = id => S.missions.find(m => m.id === +id);
-const cat = id => S.cats.find(c => c.id === id) || { id, name: id, icon: '⭐', color: '#8b6cff' };
+const cat = id => S.cats.find(c => c.id === id) || { id, name: id, icon: '⭐', color: '#ffc933' };
 const mentor = id => S.mentors.find(m => m.id === id);
 const mySub = mid => S.subs.find(s => s.student === ME && s.missionId === +mid);
 const balance = who => S.tx.filter(t => t.student === who).reduce((a, t) => a + t.amount, 0);
@@ -533,7 +533,7 @@ document.addEventListener('submit', e => {
       budget: +d.get('budget'), comps, desc: d.get('desc'), conditions: d.get('conditions'), proof: d.get('proof') });
     toast('Új küldetés közzétéve – már látható a katalógusban!'); render(false);
   } else if (type === 'newCat') {
-    const n = d.get('name').trim(); const colors = ['#ffc857', '#8b6cff', '#5ee2a0', '#ff8a5c'];
+    const n = d.get('name').trim(); const colors = ['#ffc933', '#ff6a2b', '#5ee2a0', '#a77bff'];
     S.cats.push({ id: 'c' + Date.now(), name: n, icon: '⭐', color: colors[S.cats.length % colors.length] });
     toast('Kategória hozzáadva.'); render(false);
   } else if (type === 'newMentor') {
